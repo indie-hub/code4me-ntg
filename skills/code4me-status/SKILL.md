@@ -76,6 +76,13 @@ when receipts exist or effectiveness is requested.
 Read task_board_linked, task_change_requested, task_cancel_requested and the
 latest trello_synced event when present. Never call Trello or attempt synchronization.
 
+## Decision meter
+
+When deciding whether to dispatch, probe, or stop, use the current state to show
+ready work, active claims, and blockers. Use existing timestamps for elapsed
+time and recorded usage for spend. Show remaining budget only when both the
+budget and comparable usage are known. No extra events or routine reports.
+
 ## Optional metrics
 
 Derive from existing events only when requested. No new telemetry store or
@@ -88,8 +95,10 @@ sample sizes, exclusions, and n/a for missing data. Do not rank agents/vendors.
   verify, divided by tasks with a final intent judgment. Report unclear separately.
 - Draft usefulness: proceeding, rethink, and blocked challenge counts, plus the
   observed work avoided when evidenced; more drafts is not inherently better.
-- First-pass validation, repair rate, blocked rate, and cross-vendor coverage:
-  count logical tasks once and show numerator, denominator, and unknown exclusions.
+- First-pass validation uses the first independent verification verdict for each
+  logical task; show re-reviews separately. For first-pass validation, repair,
+  blocked rate, and cross-vendor coverage, show numerators, denominators, and
+  unknown exclusions. Do not count duplicate event receipts as separate reviews.
 - Actual total model/provider usage or cost only when recorded, including System
   One overhead. Escaped defects require later attributable defect evidence and
   an observation window; absence of such records is unknown, not zero defects.

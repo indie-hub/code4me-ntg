@@ -1,7 +1,8 @@
 # Hive Mode
 
-Use only when the user requests Hive Mode or the Hive workflow. This is a
-coordination option inside Code4Me, not a scheduler or a new protocol. Use the
+Use when the user requests Hive Mode or grants standing project authorization
+for it. This is a coordination option inside Code4Me, not a scheduler or a new
+protocol. Use the
 [v4 contract](task-contract.md), normal direct/draft routes, memory rules,
 repair budgets, and independent validation. It works with native agents,
 Crowded rooms, or both. Do not require Crowded to use it.

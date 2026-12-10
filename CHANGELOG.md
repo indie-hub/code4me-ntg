@@ -7,6 +7,16 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
+### Changed
+
+- Make Basic Memory the entry point for resumable handoffs without duplicating
+  the event log. Require evidence at the actual boundary and use a fresh
+  reviewer for unclear or recurring failures.
+- Bundle Roundtable as an optional playbook, surface a decision meter in Status,
+  and document bounded System One choices and private credential setup.
+
 ## [1.1.2] - 2026-10-30
 
 ### Changed

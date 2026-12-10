@@ -60,6 +60,12 @@ v4 checkpoint with state handover. Preserve:
 - supported checks, release state, and relevant durable memory references;
 - one exact next action a fresh agent can perform under current authority.
 
+Publish or refresh the [shared handoff](../code4me/references/toolbox.md#shared-handoff)
+so a fresh agent can find this checkpoint from Basic Memory without the old
+conversation. Read it back. Report checked access and links separately from
+product readiness; if unavailable, retain the checkpoint and mark the shared
+handoff not verified.
+
 Summarize meaningful current state, not the full event history. A checkpoint is
 not a milestone closure and cannot erase unresolved work. Never append to malformed
 JSON history as if that repairs it. If the log is absent, create it only for an

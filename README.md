@@ -91,6 +91,10 @@ project and release gates still apply. See [validation](skills/code4me/reference
 
 ## Optional Hive Mode
 
+Use the [Roundtable playbook](skills/code4me/references/roundtable-playbook.md)
+when independent implementation proposals could change the design, task split,
+or test. It can work with Hive without adding another mode.
+
 Ask Code4Me to "use Hive Mode" for work that benefits from worker proposals
 and task selection. The producer keeps one compact board and grants claims;
 workers discover, build, and independently review eligible work. Ordinary

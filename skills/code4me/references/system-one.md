@@ -11,6 +11,15 @@ alone is not a runtime. Mark a provider `ready` only after a read-only live prob
 confirms the declared interface, model, and primitives. Never expose credentials
 in an envelope, event, or receipt.
 
+If the adapter needs a key, tell the operator to set the provider's documented
+variable in a private, Git-ignored `.env` **file** at the project root, or
+inject it into the adapter environment through an existing secret store. The
+adapter or launcher must explicitly load the file; its presence is not proof of
+configuration. Check presence without printing the value. Do not source an
+untrusted file, copy keys into worktrees or prompts, or record them in memory,
+logs, receipts, or Git. An already authenticated MCP provider needs no duplicate
+key. If the credential is unavailable, report that and use the normal fallback.
+
 Use this capability shape:
 
 ```yaml

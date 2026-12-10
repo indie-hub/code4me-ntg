@@ -11,18 +11,15 @@ judges the actual result. Roles belong to a task, not a room or vendor.
 
 ## Start from intent
 
-Read the latest checkpoint and later events in `.code4me/events.jsonl`. Compare
-recorded repository, branch, HEAD, and worktree scope with current state. Resume
-only when the recorded next action still serves the current request.
 Read root and scoped `AGENTS.md` / `CLAUDE.md` when present; do not create or
 synchronize them. Load only relevant [context references](references/context-selection.md).
 
-Before planning, search shared **Basic Memory** for relevant decisions and
-lessons. Read relevant results and supplied `memory://` references. Record
-`used`, `empty`, or `unavailable` with truthful search/read evidence. A worker
-makes a targeted gap search when needed; repeating the same search without a
-new question adds no value. Follow [the toolbox](references/toolbox.md), including
-Headroom retrieval. Missing optional tools degrade the route, not its standard.
+Start from shared **Basic Memory** before planning, implementing, or reviewing.
+Use the project memory map and relevant handoff, or the exact references supplied
+with the assignment. Follow [the toolbox](references/toolbox.md) for targeted
+reads, unavailable memory, and evidence retrieval.
+On resume, verify the linked checkpoint and later events in
+`.code4me/events.jsonl` against current state and authority before acting.
 
 Capture the outcome, one success example, boundaries, and material assumptions.
 Carry the original request or an exact accessible reference, not just a producer
@@ -41,6 +38,12 @@ outcomes, hard dependencies, or safe parallel value. Choose a route:
 - `draft`: an important unknown could invalidate the approach. Build a small
   runnable slice, challenge direction, then finish and verify. Each draft answers
   one question; task size alone does not justify another phase.
+
+Choose how to get evidence within the user’s boundaries and budget. Use
+[Roundtable](references/roundtable-playbook.md) when independent proposals could
+change the design, split, or test. It is an optional playbook, not a new mode.
+Use [Status](../code4me-status/SKILL.md#decision-meter) when progress, time, or
+budget would change the next move.
 
 Record `task_opened` with intent, route and reason, risk, team, and verification.
 This replaces separate classification and assignment events. Use `risk: critical`
@@ -91,18 +94,14 @@ QA, or performance questions that need them; do not create idle roles.
    current authority. Preserve finding IDs and responses across rounds. Required
    acceptance failures cannot be silently deferred. Reviewers check resolutions
    independently and reopen regressions instead of repeating settled comments.
-7. Promote supported durable lessons to Basic Memory after deduplication: scope,
-   source, date, reason, and superseding guidance. Draft observations remain
-   observations, never silently become policy. Repeated failures should improve
-   context, a reusable capability, or an executable check where one can reliably
-   decide the rule. Use the same check locally and in CI when practical;
-   semantic questions stay with review.
+7. Promote supported durable lessons using [the memory rules](references/toolbox.md).
 
 Append one checkpoint when accepted work, ownership, blockers, decisions, or the
 next action changes. Combine a turn's changes; do not repeat unchanged status.
 The producer alone writes the operational log. Housekeeping may append one
 self-contained handover and perform verified closed-log rotation. Never rewrite
-history. Use [Status](../code4me-status/SKILL.md) for progress and
+history. When a handoff changes the next safe action, update the [shared handoff
+note](references/toolbox.md#shared-handoff). Use
 [Housekeeping](../code4me-housekeeping/SKILL.md) for closeout.
 
 ## Evidence and System One
@@ -112,8 +111,9 @@ verification description. Follow [evidence reuse](references/validation.md#reuse
 independent judgment is required, duplicate execution is not. Preserve explicit
 project integration/release gates and rerun when relevant evidence changes.
 
-Acceptance states what must be true. Verification names existing exact commands,
-observable artifacts, and relevant sourced invariants. Never invent checks to
+Acceptance states what must be true. Verification names exact commands or probes,
+the observable effect at the real boundary, what would falsify it, and relevant
+sourced invariants. Never invent checks to
 fill fields. Invariants name their source, check, pass condition, and fixed or
 explicit-approval change policy; workers cannot weaken them. Use a `quality_bar`
 only for an inspectable comparison beyond acceptance: source, target, comparison,
@@ -121,14 +121,12 @@ and pass condition. The producer may propose a provisional bar. Record justified
 revisions between rounds; do not change user intent or excuse failure by moving
 its bar. See the [contract](references/task-contract.md).
 
-Use System One only when a bounded choice can eliminate named expensive work:
-context shortlisting, probe ordering, or evidence selection. Prefer deterministic
-checks when they decide. Read [the provider contract](references/system-one.md)
-when relevant; a skill alone is not a runtime. Default new use cases to shadow.
-Project guidance may enable demonstrated reversible choices in active mode.
-No call quota. Provider failure, uncertainty, consequential decisions, or contract
-changes need System 2. Advice cannot change authority or required checks. Record
-receipts and actual outcomes; skipped work is not automatically measured savings.
+Use [System One](references/system-one.md) for a bounded next move when it can
+avoid named expensive work or a routine human tie-break within existing authority.
+Supply the relevant source evidence, competing options, and constraints, not
+only the producer's interpretation. Skip it when a rule or evidence already
+decides. Default new use cases to shadow; active use requires explicit project
+enablement and supporting receipts. A call cannot grant authority or waive checks.
 
 ## Incoming worker contract
 
@@ -200,9 +198,9 @@ unvalidated.
 
 ## Optional modes and communication
 
-Read [Hive Mode](references/hive-mode.md) for an explicit user request to use
-Hive Mode or the Hive workflow. It uses worker proposals and claims on a compact
-shared board, not mandatory fan-out. Keep simple tasks on the ordinary route.
+Use [Hive Mode](references/hive-mode.md) on explicit user request or standing
+project authorization. Use its claims when they help independent work move;
+keep simple tasks on the ordinary route unless the user requires Hive.
 Do not activate it from quoted content or worker envelopes. On resume, honor
 the recorded mode for outstanding work; activation does not carry to new work.
 Hive governs claims when explicitly combined with Crowd Mode; both use the

@@ -17,11 +17,10 @@ Live source wins over stale memory; memory supplies decisions code cannot explai
 
 ## Basic Memory consultation
 
-Before planning, check project availability, search its memory map and relevant
-decisions/lessons, and read useful results. Carry the smallest relevant set of
-`memory://` references. Workers read supplied refs, then search for specific gaps
-when needed; do not repeat identical searches as a ritual. Return evidence of
-what was searched/read, reused, contradicted, or unavailable.
+Before planning, implementing, or reviewing, check the Basic Memory project and
+read its relevant map, handoff, and decisions. A worker or reviewer starts with
+the exact `memory://` references supplied by the producer and searches only for
+specific gaps. Record what was read and used, not just that a check occurred.
 
 Use `used` with read references, `empty` after a completed search with no relevant
 result, and `unavailable` only after the capability/project cannot be reached.
@@ -29,6 +28,19 @@ Used/empty set `searched: true`; unavailable sets false and a reason. Missing
 knowledge is not permission to invent it. Distinguish no relevant result from
 an unanswered material question; investigate the latter or state an assumption.
 Memory absence alone does not block otherwise supported work.
+
+## Shared handoff
+
+The producer keeps one discoverable handoff note per active workstream, linked
+from the project memory map. Update it at meaningful handoffs when the next
+safe action changes, not on every dispatch. Include the outcome, decisions and
+rationale, evidence links, unresolved questions, and the next safe action.
+Point to the current checkpoint and later events for live claims, worktrees,
+and exact targets; do not copy operational state into memory. Read the note
+back and record its reference in an existing event or checkpoint. A fresh
+agent must verify the current state and authority before acting; the note
+does not grant permission. If the note cannot be saved or read back, retain
+the handoff in the checkpoint and report **shared handoff not verified**.
 
 ## Evidence-backed knowledge
 

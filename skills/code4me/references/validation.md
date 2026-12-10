@@ -97,6 +97,12 @@ intent, correctness, test expectations, and open findings.
 
 ## Bounded review
 
+If an unexpected failure is unclear, disputed, or recurring, give a fresh
+independent reviewer (preferably another vendor) the exact target, check,
+expected behavior, and observed evidence. Ask for an alternative explanation
+and the cheapest check that distinguishes it. Keep unrelated slices moving;
+this does not reset the repair budget.
+
 Start with the exact changed target, acceptance, affected call paths, and
 declared risks. Inspect connected code and independently challenge the test
 expectations. Reuse trustworthy recorded execution evidence where appropriate,
