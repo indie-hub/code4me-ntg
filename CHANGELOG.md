@@ -7,6 +7,21 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-14
+
+### Fixed
+
+- Require a Code4Fun join reply that confirms the quest, persona, and XP
+  before assigning a move. Record confirmed joins and rejoins in the event log.
+
+## [1.3.0] - 2026-12-14
+
+### Added
+
+- Bundle Code4Fun as a separate skill with a Game Master, side quests,
+  campaigns, peer consultation, and an append-only record of scoring decisions.
+  Brief every room on the game and send feedback when its score changes.
+
 ## [1.2.0] - 2026-12-10
 
 ### Changed
