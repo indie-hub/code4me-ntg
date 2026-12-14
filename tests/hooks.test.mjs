@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import Code4Me from "../.opencode/plugins/code4me.js";
-import { isCode4MeEnvelope, ENVELOPE_GUIDANCE, PRODUCER_GUIDANCE, INVALID_GUIDANCE } from "../hooks/nudge.mjs";
+import { isCode4MeEnvelope, ENVELOPE_GUIDANCE, INVALID_GUIDANCE } from "../hooks/nudge.mjs";
 
 const hook = fileURLToPath(new URL("../hooks/nudge.mjs", import.meta.url));
 const contract = readFileSync(new URL("../skills/code4me/references/task-contract.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -42,10 +42,12 @@ test("all current stages use the same contract and result IDs are preserved", as
     assert.equal(guidance(prompt), ENVELOPE_GUIDANCE);
     assert.equal(await apply(prompt), prompt + "\n\n" + ENVELOPE_GUIDANCE);
   }
-  assert.notEqual(guidance(JSON.stringify(result)), INVALID_GUIDANCE);
+  const resultPrompt = JSON.stringify(result);
+  assert.equal(guidance(resultPrompt), undefined);
+  assert.equal(await apply(resultPrompt), resultPrompt);
 });
 
-test("unsupported and incomplete tasks get blocked guidance instead of producer work", async () => {
+test("unsupported and incomplete tasks still get blocked guidance", async () => {
   const apply = await openCodePrompt();
   for (const changed of [{ protocol: "code4me-ntg/v3" }, { protocol: "code4me-ntg/v2" },
     { stage_id: null }, { task_id: " " }, { goal: null }, { delegation: "allowed" }, { type: "unknown" }]) {
@@ -58,21 +60,14 @@ test("unsupported and incomplete tasks get blocked guidance instead of producer 
   }
 });
 
-test("producer prompts receive identical short guidance; casual prompts are untouched", async () => {
+test("ordinary prompts receive no injected producer guidance", async () => {
   const apply = await openCodePrompt();
   for (const prompt of ["fix the parser", "crowd: add an editor", "use code4me to investigate",
-    "update code4me-ntg/v3 to the current contract"]) {
-    assert.equal(guidance(prompt), PRODUCER_GUIDANCE);
-    const enriched = await apply(prompt);
-    assert.equal(enriched, prompt + "\n\n" + PRODUCER_GUIDANCE);
-    assert.equal(await apply(enriched), enriched);
-  }
-  for (const prompt of ["hello", "thank you", ""]) {
+    "update code4me-ntg/v3 to the current contract", "hello", "thank you", ""]) {
     assert.deepEqual(run("envelope", { prompt }), {});
     assert.equal(await apply(prompt), prompt);
   }
   assert.ok(ENVELOPE_GUIDANCE.length < 2200);
-  assert.ok(PRODUCER_GUIDANCE.length < 1500);
 });
 
 test("source fallback guidance remains advisory and respects narrow reads", () => {
