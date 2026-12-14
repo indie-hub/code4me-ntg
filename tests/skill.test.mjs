@@ -31,9 +31,12 @@ test("one current contract replaces the retired design and legacy envelopes", ()
   }
 });
 
-test("all five skills have discoverable descriptions and no unfinished scaffold", () => {
+test("bundled skills have discoverable descriptions and no unfinished scaffold", () => {
   const skills = readdirSync(resolve(root, "skills"));
-  assert.equal(skills.length, 5);
+  assert.deepEqual(skills.sort(), [
+    "code4fun", "code4me", "code4me-audit", "code4me-housekeeping",
+    "code4me-status", "code4me-trello",
+  ]);
   for (const folder of skills) {
     const text = readFileSync(resolve(root, "skills", folder, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
     assert.match(text, /^---\nname: [a-z0-9-]+\ndescription: .+\n---/);

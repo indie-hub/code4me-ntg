@@ -89,6 +89,13 @@ every expensive suite. Reuse requires traceable scope, target, inputs and
 environment; relevant changes or uncertainty require fresh checks. Explicit
 project and release gates still apply. See [validation](skills/code4me/references/validation.md).
 
+## Code4Fun
+
+Use [$code4fun](skills/code4fun/SKILL.md) for a side quest or campaign with a
+Game Master, room personas, and evidence-based XP. It works on its own or
+alongside Code4Me. Rooms can compare ideas and share evidence directly;
+work grants and formal results still follow the chosen workflow.
+
 ## Optional Hive Mode
 
 Use the [Roundtable playbook](skills/code4me/references/roundtable-playbook.md)
