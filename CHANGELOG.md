@@ -7,6 +7,13 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-14
+
+### Removed
+
+- Stop injecting the producer check into ordinary prompts in Claude, Codex,
+  and OpenCode. Keep the worker envelope and invalid-contract reminders.
+
 ## [1.3.1] - 2026-12-14
 
 ### Fixed
