@@ -7,6 +7,13 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-14
+
+### Fixed
+
+- Require a Code4Fun join reply that confirms the quest, persona, and XP
+  before assigning a move. Record confirmed joins and rejoins in the event log.
+
 ## [1.3.0] - 2026-12-14
 
 ### Added

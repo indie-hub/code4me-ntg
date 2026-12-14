@@ -6,6 +6,11 @@ quest and chapter IDs as applicable, a timestamp, and the next safe action
 or blocker. Do not transcribe peer chat; record what changed and point to the
 supporting evidence. Never log secrets or private reasoning.
 
+Record each confirmed join or rejoin with the quest, room, persona, XP,
+and a reference to its reply. Record the current context when it is known;
+otherwise correlate the reply to the current invitation and do not reuse it
+after a clear. An invitation or delivery receipt is not a confirmed join.
+
 - **With Code4Me:** reuse `.code4me/events.jsonl`. Put game changes in the
   producer's normal v4 checkpoints under a `code4fun` field. Do not emit a
   game-only checkpoint that replaces the normal resume state, invent new

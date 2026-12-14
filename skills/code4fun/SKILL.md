@@ -16,8 +16,7 @@ Tell each participating room before its first move: **You are playing
 Code4Fun.** Introduce the GM and include the quest, active moves and scoring
 rules, the room's starting XP, and the party total. A returning room gets a
 short recap with its current XP and the party total, derived from the log.
-Include this in the first brief or handoff when possible; no separate
-acknowledgement round is required.
+Send this as an invitation, not a task or write grant.
 
 Choose a **side quest** for one outcome or a **campaign** for sustained work.
 For a campaign, read [Campaigns](references/campaigns.md). For either, choose a
@@ -32,6 +31,23 @@ small relevant set of moves from the [Move book](references/moves.md).
   With one room, skip multiplayer moves instead of inventing companions.
 - Choose the smallest useful party. Use only available, authorized delegation.
   Prefer different perspectives when they add value; do not summon a room for XP.
+
+## Confirm each player joined
+
+Before assigning a game move, receive a reply from that room in its current
+context confirming that it is playing Code4Fun, naming the quest, and giving
+its persona and current personal XP. An invitation marked sent, queued,
+delivered, or read cannot substitute for the reply. Check it against the
+invitation and log the join; an incorrect score or quest stays pending until
+confirmed. Use the persona reply for this check rather than asking twice.
+
+Repeat only when the room joins a new quest or its context is cleared or
+replaced, not on each score change or a reconnect to the same context. Keep
+the persona and score from the log on rejoin; ask the room to confirm them.
+If a room does not reply, leave its join pending and continue with confirmed
+players where possible. Do not poll, repeatedly resend, or give it a game
+move while pending. In solo play, the GM can state the player's persona
+and XP directly; do not invent a peer reply.
 
 ## Let rooms talk
 
